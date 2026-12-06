@@ -15,6 +15,9 @@ const allowedOrigins = [
     'https://fabr-network-backend.vercel.app',
 ]
 
+// Prévias da Vercel do frontend (branches/commits), só do projeto da própria conta
+const previewFrontend = /^https:\/\/fabr-network-frontend-[a-z0-9-]+-diego-santos-projects-b0e374ba\.vercel\.app$/
+
 server.use(helmet())
 
 server.use(cors({
@@ -23,7 +26,7 @@ server.use(cors({
             return callback(null, true)
         }
 
-        if (allowedOrigins.indexOf(origin) !== -1) {
+        if (allowedOrigins.indexOf(origin) !== -1 || previewFrontend.test(origin)) {
             callback(null, true)
         } else {
             callback(new Error(`Origin ${origin} not allowed by CORS`))

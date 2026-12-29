@@ -6,6 +6,7 @@ import { adminRouter } from './admin'
 import superligaRouter from './superliga'
 import { rankingRouter } from './ranking'
 import { authRouter } from './auth'
+import { historicoRouter, mercadoRouter, lojaRouter, videosRouter, boxRouter } from './redesign'
 
 export const mainRouter = express.Router()
 
@@ -16,3 +17,8 @@ mainRouter.use('/materias', materiaRouter)
 mainRouter.use('/admin', adminRouter)
 mainRouter.use('/superliga', superligaRouter)
 mainRouter.use('/ranking', rankingRouter)
+mainRouter.use('/historico', historicoRouter)
+mainRouter.use('/mercado', mercadoRouter)
+mainRouter.use('/loja', lojaRouter)
+mainRouter.use('/videos', videosRouter)
+mainRouter.use('/box', boxRouter)

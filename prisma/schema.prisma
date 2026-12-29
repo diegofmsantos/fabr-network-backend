@@ -144,6 +144,8 @@ model Jogo {
   temporada   String?
   videoUrl    String? @db.Text
   playByPlay  String? @db.Text
+  // placar por quarto, play-by-play estruturado, game stats e box score completos (redesign 2027)
+  detalhes    Json?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -268,4 +270,70 @@ model EstatisticaJogo {
   @@index([campeonatoId, fase])
   @@index([jogadorId, timeId, temporada])
   @@index([temporada, rodada])
+}
+
+// ===== Redesign 2027 =====
+
+// Edições históricas (2009–2024), do "Banco de Dados da Elite"
+model HistoricoEdicao {
+  id            Int    @id @default(autoincrement())
+  ano           String
+  competicao    String
+  slug          String
+  ordem         Int    @default(0)
+  titulo        String
+  numTimes      Int
+  campeao       String?
+  vice          String?
+  classificacao Json
+  etapas        Json
+
+  @@unique([ano, slug])
+  @@index([ano])
+}
+
+// Times de outras épocas: nome da época -> nome atual, logo, capacete e cor
+model TimeHistorico {
+  nome      String  @id
+  nomeAtual String
+  logo      String?
+  capacete  String?
+  cor       String?
+}
+
+// Mercado (transferências)
+model Transferencia {
+  id          Int      @id @default(autoincrement())
+  temporada   String
+  ordem       Int
+  nome        String
+  posicao     String
+  timeSigla   String?
+  clube       String?
+  pais        String?
+  situacao    String
+  origemSigla String?
+  origemClube String?
+  origemPais  String?
+  permanece   Boolean  @default(false)
+  imagem      String
+  instagram   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([temporada, ordem])
+}
+
+// Loja
+model Produto {
+  id        Int      @id
+  nome      String
+  cor       String?
+  tipo      String   @default("Camisa")
+  preco     Float
+  imagens   Json
+  ativo     Boolean  @default(true)
+  ordem     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
